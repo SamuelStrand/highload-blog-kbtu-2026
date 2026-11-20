@@ -1,0 +1,219 @@
+{
+  "trial": "pooling-2-before",
+  "experiment": "pooling",
+  "side": "before",
+  "repeat": 2,
+  "variant": "flat",
+  "pool_mode": "null",
+  "concurrency": 20,
+  "warmup": 200,
+  "warmup_errors": {},
+  "trace_sha256": "c019d5bfe835ac3c3c12e9aa343ae3959a40113855ff5f0d4bf5b66026410cd9",
+  "seed": 202002,
+  "observations": "observations/pooling-2-before.csv",
+  "pools": {
+    "primary": {
+      "role": "primary",
+      "port": 55433,
+      "opened": 2000,
+      "checkouts": 2000,
+      "busy": 0,
+      "peak_busy": 12,
+      "sql_statements": 2000
+    }
+  },
+  "start_lsn": "0/1AFEA830",
+  "end": {
+    "primary_port": 55433,
+    "standby_port": 55434,
+    "replication": {
+      "state": "streaming",
+      "sync_state": "async",
+      "flush_lsn": "0/1AFEA890",
+      "reported_lag_bytes": 0
+    },
+    "standby": {
+      "in_recovery": true,
+      "replay_lsn": "0/1AFEA890",
+      "read_only": "on"
+    }
+  },
+  "lag_samples": [
+    {
+      "elapsed_s": 0.028,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 1.008,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 2.012,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 3.021,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 4.021,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 5.009,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 6.01,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 7.014,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 8.008,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 9.007,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 10.022,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 11.01,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 12.024,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 13.011,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 14.013,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 15.02,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 16.005,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 17.015,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 18.009,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 19.021,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 20.023,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 21.019,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 22.02,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 23.006,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 24.006,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 25.01,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 26.012,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 27.016,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 28.02,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 29.017,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 30.014,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 31.019,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 32.009,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 33.02,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 34.011,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 35.017,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 36.002,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 36.039,
+      "reported_lag_bytes": 0
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "all",
+      "requests": 2000,
+      "successes": 2000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 36.03832070000135,
+      "success_rps": 55.49648155497781,
+      "p95_ms": 493.67585,
+      "p99_ms": 571.3155209999999
+    },
+    {
+      "operation": "get_post",
+      "requests": 2000,
+      "successes": 2000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 36.03832070000135,
+      "success_rps": 55.49648155497781,
+      "p95_ms": 493.67585,
+      "p99_ms": 571.3155209999999
+    }
+  ]
+}

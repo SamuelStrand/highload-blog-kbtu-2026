@@ -12,8 +12,8 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import ExtendedKeyUsageOID, NameOID
 
 
-def generate_certificates(root: Path) -> dict[str, Path]:
-    directory = root / ".local" / "tls"
+def generate_certificates(root: Path, *, directory: Path | None = None) -> dict[str, Path]:
+    directory = directory or root / ".local" / "tls"
     directory.mkdir(parents=True, exist_ok=True)
     paths = {
         "ca_file": directory / "ca.pem",

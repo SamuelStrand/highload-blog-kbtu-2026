@@ -1,4 +1,59 @@
-# SIS-2 Blog Platform
+# Blog Platform — SIS-2 and SIS-3
+
+## SIS-3 database tuning
+
+SIS-3 runs the existing blog API over HTTP/2 against PostgreSQL 15. Five paired experiments measure feed indexes, hash partitioning, connection reuse, read routing and the combined configuration. The [SIS-3 report](reports/sis3/SIS3_REPORT.md) explains the results. The [full measurement table](reports/sis3/runs/full/SUMMARY.md) includes the operation breakdown.
+
+Across 180,000 measured requests the full run recorded zero errors. On the mixed workload the median p95 moved from 296.13 to 293.08 ms, p99 from 350.78 to 360.97 ms, and successful throughput from 111.50 to 115.58 requests/s. The standby handled 9,000 of 16,000 application SQL statements per mixed batch. [Full-run audit](reports/sis3/runs/full/validation.json)
+
+```mermaid
+flowchart LR
+    C[HTTP/2 client] --> A[FastAPI]
+    A -->|POST and GET by post ID| P[Primary pool: 4]
+    A -->|Author feed and comment list| L[List pool: 16]
+    P --> W[(PostgreSQL primary 55433)]
+    L --> R[(Read-only standby 55434)]
+    W -->|Asynchronous physical WAL stream| R
+```
+
+The final configuration keeps immediate reads of a newly created post on the primary. A feed or comment list can lag until the standby applies its transaction. The routing experiment also runs with both pools pointing to the primary. The original SIS-2 application profile uses one shared pool of 20.
+
+```mermaid
+flowchart TD
+    U[users: PK id] -->|author_id| P[posts: PK id]
+    P -->|HASH on id| H[8 partitions with local primary and feed indexes]
+    H --> I["Author feed B-tree: author_id, created_at DESC, id DESC"]
+    P -->|post_id| C[comments: PK id]
+    U -->|author_id| C
+    C --> J["Thread B-tree: post_id, created_at DESC, id DESC"]
+    U --> K["idempotency_records: UNIQUE user_id, operation, idem_key"]
+```
+
+From the repository root in Windows PowerShell, use Python 3.12, uv and the PostgreSQL 15 programs including `pg_basebackup`. If needed, set `$env:POSTGRES_BIN = 'C:\Program Files\PostgreSQL\15\bin'`. All services listen on loopback. The laboratory keeps its databases and credentials in `.local/sis3/`.
+
+```powershell
+uv sync --frozen
+uv run --frozen blogctl sis3 setup
+uv run --frozen blogctl sis3 status
+uv run --frozen blogctl sis3 verify --profile smoke
+uv run --frozen blogctl sis3 benchmark --profile smoke
+```
+
+`setup` initializes the two nodes and a small fixture on the first run. `status` shows streaming state, replay position and read-only mode. `verify` demonstrates a committed write, an identical retry, a conflicting retry, a strongly consistent point read and visibility on the standby after WAL replay. To explore the routed API, run `uv run --frozen blogctl sis3 serve` and open `https://localhost:8445/docs`. For writes, obtain a local JWT with `uv run --frozen blogctl sis3 token` in a second terminal. Stop the API with Ctrl+C before running an experiment.
+
+```powershell
+# Each command creates a fresh timestamped output directory under reports/sis3/runs.
+uv run --frozen blogctl sis3 explain --profile full
+uv run --frozen blogctl sis3 benchmark --profile full
+
+# Stop the lab when finished. On later visits start it using the existing data.
+uv run --frozen blogctl sis3 stop
+uv run --frozen blogctl sis3 start
+```
+
+`explain`, `verify` and `benchmark` replace the dedicated `sis3_blog` working database from a local template. The full benchmark captures its own plans and verification evidence. A partial benchmark can continue with `--resume --output <existing-run-folder>`. The full run uses 1,000 users, 100,000 posts and 500,000 comments.
+
+## SIS-2 protocol implementation
 
 A Python implementation of the SIS-1 posts-and-comments API, with durable POST
 idempotency, bounded client retries, and measured REST/JSON over HTTP/2 versus
@@ -109,6 +164,7 @@ src/blog_service/
   retry_client.py         # bounded retry policy
   benchmark.py            # real TLS measurements and artifacts
   demo.py                 # local defence scenario and test-only delay wrapper
+  sis3/                   # PostgreSQL primary/standby, fixtures, plans and paired DB experiments
 migrations/               # Alembic schema history
 tests/                    # PostgreSQL, API, retry and real TLS checks
 reports/                  # submission report and observed results
@@ -423,5 +479,6 @@ without OS service installation.
 the same Python commands and PostgreSQL programs, but Windows is the validated
 execution environment. The source checkout is required for local tools/migrations.
 
-See [the SIS-2 report](reports/SIS2_REPORT.md) and
-[the defence walkthrough](reports/DEFENCE.md) for submission materials.
+See [the SIS-2 report](reports/SIS2_REPORT.md) for submission materials.
+For a detailed Russian explanation of the code, measurements, terminology and
+defence questions, read [the project study guide](reports/PROJECT_GUIDE_RU.md).

@@ -1,0 +1,2 @@
+# Keep the byte-level evidence hashes stable across Windows and Linux checkouts.
+runs/**/observations/*.csv -text

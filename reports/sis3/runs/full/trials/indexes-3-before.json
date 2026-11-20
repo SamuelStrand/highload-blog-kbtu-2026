@@ -1,0 +1,202 @@
+{
+  "trial": "indexes-3-before",
+  "experiment": "indexes",
+  "side": "before",
+  "repeat": 3,
+  "variant": "noindex",
+  "pool_mode": "pooled",
+  "concurrency": 20,
+  "warmup": 200,
+  "warmup_errors": {},
+  "trace_sha256": "7302cc1a78b5c2f809a6939a76a41cb6bb243732ff360a99ca83d9bdf8062647",
+  "seed": 200003,
+  "observations": "observations/indexes-3-before.csv",
+  "pools": {
+    "primary": {
+      "role": "primary",
+      "port": 55433,
+      "opened": 0,
+      "checkouts": 4000,
+      "busy": 0,
+      "peak_busy": 20,
+      "sql_statements": 6000
+    }
+  },
+  "start_lsn": "0/1AF84F20",
+  "end": {
+    "primary_port": 55433,
+    "standby_port": 55434,
+    "replication": {
+      "state": "streaming",
+      "sync_state": "async",
+      "flush_lsn": "0/1AF84F80",
+      "reported_lag_bytes": 0
+    },
+    "standby": {
+      "in_recovery": true,
+      "replay_lsn": "0/1AF84F80",
+      "read_only": "on"
+    }
+  },
+  "lag_samples": [
+    {
+      "elapsed_s": 0.014,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 1.009,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 2.011,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 3.008,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 4.005,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 5.012,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 6.006,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 7.007,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 8.007,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 9.009,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 10.012,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 11.006,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 12.01,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 13.006,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 14.013,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 15.008,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 16.005,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 17.01,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 18.007,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 19.013,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 20.008,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 21.017,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 22.006,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 23.008,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 24.007,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 25.011,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 26.017,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 27.009,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 28.008,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 29.007,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 29.774,
+      "reported_lag_bytes": 0
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "all",
+      "requests": 4000,
+      "successes": 4000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 29.774011400000745,
+      "success_rps": 134.34535058987382,
+      "p95_ms": 220.34037000000004,
+      "p99_ms": 256.3093130000001
+    },
+    {
+      "operation": "list_comments",
+      "requests": 2000,
+      "successes": 2000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 29.774011400000745,
+      "success_rps": 67.17267529493691,
+      "p95_ms": 232.75358,
+      "p99_ms": 261.943499
+    },
+    {
+      "operation": "list_posts",
+      "requests": 2000,
+      "successes": 2000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 29.774011400000745,
+      "success_rps": 67.17267529493691,
+      "p95_ms": 164.10147499999994,
+      "p99_ms": 239.76096099999998
+    }
+  ]
+}

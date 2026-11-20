@@ -1,0 +1,533 @@
+{
+  "trial": "replica-3-before",
+  "experiment": "replica",
+  "side": "before",
+  "repeat": 3,
+  "variant": "hash8",
+  "pool_mode": "split_primary",
+  "concurrency": 20,
+  "warmup": 200,
+  "warmup_errors": {},
+  "trace_sha256": "811346c84489f3c5f768687ad1c422ff15c8e33a99ebc6c53db7456fca7479e4",
+  "seed": 203003,
+  "observations": "observations/replica-3-before.csv",
+  "pools": {
+    "primary": {
+      "role": "primary",
+      "port": 55433,
+      "opened": 0,
+      "checkouts": 4000,
+      "busy": 0,
+      "peak_busy": 4,
+      "sql_statements": 7000
+    },
+    "lists": {
+      "role": "primary",
+      "port": 55433,
+      "opened": 0,
+      "checkouts": 6000,
+      "busy": 0,
+      "peak_busy": 7,
+      "sql_statements": 9000
+    }
+  },
+  "start_lsn": "0/1C0D0E28",
+  "end": {
+    "primary_port": 55433,
+    "standby_port": 55434,
+    "replication": {
+      "state": "streaming",
+      "sync_state": "async",
+      "flush_lsn": "0/1C4BBBB0",
+      "reported_lag_bytes": 0
+    },
+    "standby": {
+      "in_recovery": true,
+      "replay_lsn": "0/1C4BBBB0",
+      "read_only": "on"
+    }
+  },
+  "lag_samples": [
+    {
+      "elapsed_s": 0.034,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 1.028,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 2.026,
+      "reported_lag_bytes": 8504
+    },
+    {
+      "elapsed_s": 3.022,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 4.021,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 5.023,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 6.021,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 7.022,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 8.028,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 9.022,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 10.023,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 11.038,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 12.068,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 13.061,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 14.068,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 15.066,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 16.055,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 17.059,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 18.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 19.059,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 20.061,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 21.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 22.057,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 23.054,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 24.054,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 25.056,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 26.055,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 27.061,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 28.055,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 29.055,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 30.063,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 31.057,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 32.054,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 33.06,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 34.055,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 35.061,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 36.06,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 37.057,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 38.055,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 39.07,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 40.061,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 41.057,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 42.061,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 43.052,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 44.06,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 45.059,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 46.053,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 47.066,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 48.063,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 49.061,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 50.061,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 51.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 52.061,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 53.061,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 54.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 55.065,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 56.064,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 57.063,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 58.059,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 59.063,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 60.06,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 61.056,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 62.055,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 63.052,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 64.055,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 65.061,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 66.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 67.062,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 68.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 69.054,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 70.059,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 71.063,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 72.057,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 73.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 74.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 75.054,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 76.056,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 77.056,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 78.056,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 79.057,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 80.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 81.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 82.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 83.054,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 84.059,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 85.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 86.054,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 87.06,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 88.057,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 89.06,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 90.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 91.061,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 92.067,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 93.06,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 94.059,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 95.056,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 96.058,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 97.055,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 98.054,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 99.063,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 100.114,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 101.113,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 102.103,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 103.109,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 104.105,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 104.69,
+      "reported_lag_bytes": 0
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "all",
+      "requests": 10000,
+      "successes": 10000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 104.68972790000043,
+      "success_rps": 95.5203552496764,
+      "p95_ms": 345.85621999999995,
+      "p99_ms": 429.04010300000004
+    },
+    {
+      "operation": "create_post",
+      "requests": 1000,
+      "successes": 1000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 104.68972790000043,
+      "success_rps": 9.55203552496764,
+      "p95_ms": 430.8324749999999,
+      "p99_ms": 522.483247
+    },
+    {
+      "operation": "get_post",
+      "requests": 3000,
+      "successes": 3000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 104.68972790000043,
+      "success_rps": 28.656106574902918,
+      "p95_ms": 323.67223,
+      "p99_ms": 393.358217
+    },
+    {
+      "operation": "list_comments",
+      "requests": 3000,
+      "successes": 3000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 104.68972790000043,
+      "success_rps": 28.656106574902918,
+      "p95_ms": 335.46873000000005,
+      "p99_ms": 403.0876370000005
+    },
+    {
+      "operation": "list_posts",
+      "requests": 3000,
+      "successes": 3000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 104.68972790000043,
+      "success_rps": 28.656106574902918,
+      "p95_ms": 327.1435300000001,
+      "p99_ms": 384.23838800000067
+    }
+  ]
+}

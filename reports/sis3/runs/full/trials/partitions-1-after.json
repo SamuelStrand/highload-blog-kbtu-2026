@@ -1,0 +1,138 @@
+{
+  "trial": "partitions-1-after",
+  "experiment": "partitions",
+  "side": "after",
+  "repeat": 1,
+  "variant": "hash8",
+  "pool_mode": "pooled",
+  "concurrency": 20,
+  "warmup": 200,
+  "warmup_errors": {},
+  "trace_sha256": "1ee4c1a2b80a3872def025918245a4e1e11ae1f2656fdc53b194513c3ed03983",
+  "seed": 201001,
+  "observations": "observations/partitions-1-after.csv",
+  "pools": {
+    "primary": {
+      "role": "primary",
+      "port": 55433,
+      "opened": 0,
+      "checkouts": 4000,
+      "busy": 0,
+      "peak_busy": 9,
+      "sql_statements": 4000
+    }
+  },
+  "start_lsn": "0/1AF9D158",
+  "end": {
+    "primary_port": 55433,
+    "standby_port": 55434,
+    "replication": {
+      "state": "streaming",
+      "sync_state": "async",
+      "flush_lsn": "0/1AF9D1B8",
+      "reported_lag_bytes": 0
+    },
+    "standby": {
+      "in_recovery": true,
+      "replay_lsn": "0/1AF9D1B8",
+      "read_only": "on"
+    }
+  },
+  "lag_samples": [
+    {
+      "elapsed_s": 0.014,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 0.995,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 1.997,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 2.995,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 3.994,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 4.996,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 5.995,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 6.993,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 7.996,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 8.995,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 9.997,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 10.995,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 11.995,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 12.996,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 13.769,
+      "reported_lag_bytes": 0
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "all",
+      "requests": 4000,
+      "successes": 4000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 13.76905849999821,
+      "success_rps": 290.50642787235745,
+      "p95_ms": 81.695735,
+      "p99_ms": 105.84392100000004
+    },
+    {
+      "operation": "get_post",
+      "requests": 2000,
+      "successes": 2000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 13.76905849999821,
+      "success_rps": 145.25321393617872,
+      "p95_ms": 81.697375,
+      "p99_ms": 104.95168699999999
+    },
+    {
+      "operation": "list_posts",
+      "requests": 2000,
+      "successes": 2000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 13.76905849999821,
+      "success_rps": 145.25321393617872,
+      "p95_ms": 81.66087,
+      "p99_ms": 105.976839
+    }
+  ]
+}

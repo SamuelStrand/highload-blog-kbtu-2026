@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from blog_service.comments import service
 from blog_service.comments.schemas import CommentCreate, CommentPage
-from blog_service.core.database import get_session
+from blog_service.core.database import get_list_session, get_session
 from blog_service.core.schemas import Created
 from blog_service.idempotency.service import required_key
 from blog_service.users.auth import current_user
@@ -20,7 +20,7 @@ async def list_comments(
     post_id: UUID,
     limit: int = Query(default=20, ge=1, le=100),
     cursor: str | None = None,
-    session: AsyncSession = Depends(get_session, scope="function"),
+    session: AsyncSession = Depends(get_list_session, scope="function"),
 ):
     return await service.list_comments(session, post_id, limit, cursor)
 

@@ -57,11 +57,14 @@ class DelayFirstResponse:
 
 
 @asynccontextmanager
-async def temporary_tls_server(app, settings: Settings, *, keep_alive_max_requests: int = 100_000):
+async def temporary_tls_server(
+    app, settings: Settings, *, keep_alive_max_requests: int = 100_000, port: int | None = None
+):
     """Run a real TLS server on a free loopback port, with bounded shutdown."""
-    with socket.socket() as probe:
-        probe.bind(("127.0.0.1", 0))
-        port = probe.getsockname()[1]
+    if port is None:
+        with socket.socket() as probe:
+            probe.bind(("127.0.0.1", 0))
+            port = probe.getsockname()[1]
     configuration = Config()
     configuration.bind = [f"127.0.0.1:{port}"]
     configuration.certfile = str(settings.cert_file)

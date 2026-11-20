@@ -1,0 +1,75 @@
+{
+  "trial": "pooling-1-after",
+  "experiment": "pooling",
+  "side": "after",
+  "repeat": 1,
+  "variant": "flat",
+  "pool_mode": "pooled",
+  "concurrency": 4,
+  "warmup": 10,
+  "warmup_errors": {},
+  "trace_sha256": "0cc30d305880c8acb4ed4fcb4f7acaf5ccc173a6f9b43b5824b0505fb87fef68",
+  "seed": 202001,
+  "observations": "observations/pooling-1-after.csv",
+  "pools": {
+    "primary": {
+      "role": "primary",
+      "port": 55433,
+      "opened": 0,
+      "checkouts": 40,
+      "busy": 0,
+      "peak_busy": 4,
+      "sql_statements": 40
+    }
+  },
+  "start_lsn": "0/1AEB0218",
+  "end": {
+    "primary_port": 55433,
+    "standby_port": 55434,
+    "replication": {
+      "state": "streaming",
+      "sync_state": "async",
+      "flush_lsn": "0/1AEB0240",
+      "reported_lag_bytes": 0
+    },
+    "standby": {
+      "in_recovery": true,
+      "replay_lsn": "0/1AEB0240",
+      "read_only": "on"
+    }
+  },
+  "lag_samples": [
+    {
+      "elapsed_s": 0.005,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 0.164,
+      "reported_lag_bytes": 0
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "all",
+      "requests": 40,
+      "successes": 40,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 0.1633588000004238,
+      "success_rps": 244.85978104574855,
+      "p95_ms": 48.494159999999994,
+      "p99_ms": 49.771604
+    },
+    {
+      "operation": "get_post",
+      "requests": 40,
+      "successes": 40,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 0.1633588000004238,
+      "success_rps": 244.85978104574855,
+      "p95_ms": 48.494159999999994,
+      "p99_ms": 49.771604
+    }
+  ]
+}

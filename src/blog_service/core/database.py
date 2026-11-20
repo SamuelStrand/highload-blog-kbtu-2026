@@ -11,17 +11,21 @@ from sqlalchemy.ext.asyncio import (
     create_async_engine,
 )
 from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy.pool import NullPool
 
 from blog_service.core.config import Settings
 
 
-def create_engine(settings: Settings) -> AsyncEngine:
+def create_engine(settings: Settings, *, pooled: bool = True) -> AsyncEngine:
+    pool = (
+        {"pool_size": settings.db_pool_size, "max_overflow": 0, "pool_timeout": 1}
+        if pooled
+        else {"poolclass": NullPool}
+    )
     return create_async_engine(
         settings.database_url,
         isolation_level="READ COMMITTED",
-        pool_size=settings.db_pool_size,
-        max_overflow=0,
-        pool_timeout=1,
+        **pool,
         pool_pre_ping=True,
         connect_args={
             "timeout": 3,
@@ -49,4 +53,9 @@ def utcnow() -> datetime:
 
 async def get_session(request: Request) -> AsyncIterator[AsyncSession]:
     async with request.app.state.session_factory() as session:
+        yield session
+
+
+async def get_list_session(request: Request) -> AsyncIterator[AsyncSession]:
+    async with request.app.state.list_session_factory() as session:
         yield session

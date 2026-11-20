@@ -1,0 +1,198 @@
+{
+  "trial": "indexes-2-before",
+  "experiment": "indexes",
+  "side": "before",
+  "repeat": 2,
+  "variant": "noindex",
+  "pool_mode": "pooled",
+  "concurrency": 20,
+  "warmup": 200,
+  "warmup_errors": {},
+  "trace_sha256": "39f623fbcab5a79eda55bfc1f8c0c94aaba066e866719d8b4d561fe576e13d1a",
+  "seed": 200002,
+  "observations": "observations/indexes-2-before.csv",
+  "pools": {
+    "primary": {
+      "role": "primary",
+      "port": 55433,
+      "opened": 0,
+      "checkouts": 4000,
+      "busy": 0,
+      "peak_busy": 20,
+      "sql_statements": 6000
+    }
+  },
+  "start_lsn": "0/1AF7B8C0",
+  "end": {
+    "primary_port": 55433,
+    "standby_port": 55434,
+    "replication": {
+      "state": "streaming",
+      "sync_state": "async",
+      "flush_lsn": "0/1AF7B920",
+      "reported_lag_bytes": 0
+    },
+    "standby": {
+      "in_recovery": true,
+      "replay_lsn": "0/1AF7B920",
+      "read_only": "on"
+    }
+  },
+  "lag_samples": [
+    {
+      "elapsed_s": 0.013,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 1.0,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 1.992,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 2.994,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 3.995,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 4.994,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 5.995,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 6.994,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 7.991,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 8.992,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 9.998,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 10.993,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 11.996,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 12.994,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 13.997,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 14.998,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 15.994,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 16.995,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 17.993,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 18.994,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 19.999,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 21.004,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 21.994,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 22.997,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 23.992,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 24.992,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 25.991,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 26.992,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 27.991,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 28.853,
+      "reported_lag_bytes": 0
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "all",
+      "requests": 4000,
+      "successes": 4000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 28.85319349999918,
+      "success_rps": 138.63283452488938,
+      "p95_ms": 208.053315,
+      "p99_ms": 243.05994500000003
+    },
+    {
+      "operation": "list_comments",
+      "requests": 2000,
+      "successes": 2000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 28.85319349999918,
+      "success_rps": 69.31641726244469,
+      "p95_ms": 223.787475,
+      "p99_ms": 252.746615
+    },
+    {
+      "operation": "list_posts",
+      "requests": 2000,
+      "successes": 2000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 28.85319349999918,
+      "success_rps": 69.31641726244469,
+      "p95_ms": 164.85482499999998,
+      "p99_ms": 230.251618
+    }
+  ]
+}

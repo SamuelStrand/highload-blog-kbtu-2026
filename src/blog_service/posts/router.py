@@ -5,7 +5,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from blog_service.core.database import get_session
+from blog_service.core.database import get_list_session, get_session
 from blog_service.core.schemas import Created
 from blog_service.idempotency.service import required_key
 from blog_service.posts import service
@@ -25,7 +25,7 @@ async def author_posts(
     author_id: UUID,
     limit: int = Query(default=20, ge=1, le=100),
     cursor: str | None = None,
-    session: AsyncSession = Depends(get_session, scope="function"),
+    session: AsyncSession = Depends(get_list_session, scope="function"),
 ):
     return await service.author_posts(session, author_id, limit, cursor)
 

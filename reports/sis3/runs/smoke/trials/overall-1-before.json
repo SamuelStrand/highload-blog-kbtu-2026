@@ -1,0 +1,108 @@
+{
+  "trial": "overall-1-before",
+  "experiment": "overall",
+  "side": "before",
+  "repeat": 1,
+  "variant": "flat",
+  "pool_mode": "pooled",
+  "concurrency": 4,
+  "warmup": 10,
+  "warmup_errors": {},
+  "trace_sha256": "59ec6dc545e0a4d6e9b3d87b42d362a9651b1b6f17cf83a1b33d1bf15ae89d7f",
+  "seed": 204001,
+  "observations": "observations/overall-1-before.csv",
+  "pools": {
+    "primary": {
+      "role": "primary",
+      "port": 55433,
+      "opened": 0,
+      "checkouts": 40,
+      "busy": 0,
+      "peak_busy": 4,
+      "sql_statements": 64
+    }
+  },
+  "start_lsn": "0/1AEFB4F0",
+  "end": {
+    "primary_port": 55433,
+    "standby_port": 55434,
+    "replication": {
+      "state": "streaming",
+      "sync_state": "async",
+      "flush_lsn": "0/1AEFE370",
+      "reported_lag_bytes": 0
+    },
+    "standby": {
+      "in_recovery": true,
+      "replay_lsn": "0/1AEFE370",
+      "read_only": "on"
+    }
+  },
+  "lag_samples": [
+    {
+      "elapsed_s": 0.005,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 0.153,
+      "reported_lag_bytes": 0
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "all",
+      "requests": 40,
+      "successes": 40,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 0.15317809999760357,
+      "success_rps": 261.1339349464825,
+      "p95_ms": 26.224334999999996,
+      "p99_ms": 28.359997999999997
+    },
+    {
+      "operation": "create_post",
+      "requests": 4,
+      "successes": 4,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 0.15317809999760357,
+      "success_rps": 26.11339349464825,
+      "p95_ms": 28.47563,
+      "p99_ms": 28.533445999999998
+    },
+    {
+      "operation": "get_post",
+      "requests": 12,
+      "successes": 12,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 0.15317809999760357,
+      "success_rps": 78.34018048394475,
+      "p95_ms": 16.10971,
+      "p99_ms": 16.231942
+    },
+    {
+      "operation": "list_comments",
+      "requests": 12,
+      "successes": 12,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 0.15317809999760357,
+      "success_rps": 78.34018048394475,
+      "p95_ms": 16.36322,
+      "p99_ms": 16.906004
+    },
+    {
+      "operation": "list_posts",
+      "requests": 12,
+      "successes": 12,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 0.15317809999760357,
+      "success_rps": 78.34018048394475,
+      "p95_ms": 15.07951,
+      "p99_ms": 15.096142
+    }
+  ]
+}

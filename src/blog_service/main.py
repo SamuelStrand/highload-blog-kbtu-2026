@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession
 
 from blog_service.comments.router import router as comments_router
 from blog_service.core.config import Settings
@@ -15,15 +15,22 @@ from blog_service.core.schemas import ErrorResponse
 from blog_service.posts.router import router as posts_router
 
 
-def create_app(settings: Settings | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    *,
+    engine: AsyncEngine | None = None,
+    list_engine: AsyncEngine | None = None,
+) -> FastAPI:
     settings = settings or Settings.load()
-    engine = create_engine(settings)
+    engine = engine or create_engine(settings)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         try:
             yield
         finally:
+            if list_engine is not None and list_engine is not engine:
+                await list_engine.dispose()
             await engine.dispose()
 
     app = FastAPI(
@@ -36,6 +43,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.engine = engine
     app.state.session_factory = session_factory(engine)
+    app.state.list_session_factory = (
+        session_factory(list_engine) if list_engine is not None else app.state.session_factory
+    )
     register_error_handlers(app)
     app.include_router(posts_router)
     app.include_router(comments_router)

@@ -1,0 +1,50 @@
+{
+  "replication": {
+    "primary_port": 55433,
+    "standby_port": 55434,
+    "replication": {
+      "state": "streaming",
+      "sync_state": "async",
+      "flush_lsn": "0/1AE72000",
+      "reported_lag_bytes": 224
+    },
+    "standby": {
+      "in_recovery": true,
+      "replay_lsn": "0/1AE71F20",
+      "read_only": "on"
+    }
+  },
+  "partitions": 8,
+  "standby_write_rejected_sqlstate": "25006",
+  "foreign_key_sqlstate": "23503",
+  "strong_read_and_replay": {
+    "id": "302fb6ca-08ca-4bad-81b0-1e8466e4e747",
+    "statuses": [
+      201,
+      201,
+      409,
+      200
+    ]
+  },
+  "visibility_lsn": "0/1AE85460",
+  "five_list_reads": {
+    "primary": {
+      "role": "primary",
+      "port": 55433,
+      "opened": 0,
+      "checkouts": 0,
+      "busy": 0,
+      "peak_busy": 0,
+      "sql_statements": 0
+    },
+    "lists": {
+      "role": "standby",
+      "port": 55434,
+      "opened": 0,
+      "checkouts": 5,
+      "busy": 0,
+      "peak_busy": 1,
+      "sql_statements": 7
+    }
+  }
+}

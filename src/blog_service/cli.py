@@ -81,11 +81,17 @@ def build_parser() -> argparse.ArgumentParser:
     verify.add_argument("--base-url", default="https://localhost:8443")
     commands.add_parser("benchmark", help="Run the HTTP/1.1 versus HTTP/2 benchmark")
     commands.add_parser("demo", help="Demonstrate idempotency and timeout/retry behavior")
+    commands.add_parser("sis3", help="Run the PostgreSQL tuning laboratory (sis3 --help)")
     return parser
 
 
 def main(argv: list[str] | None = None) -> None:
     arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments and arguments[0] == "sis3":
+        from blog_service.sis3.cli import main as sis3_main
+
+        sis3_main(arguments[1:])
+        return
     if arguments and arguments[0] in {"benchmark", "demo"}:
         if arguments[0] == "benchmark":
             from blog_service.benchmark import main as delegated_main

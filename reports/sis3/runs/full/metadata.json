@@ -1,0 +1,165 @@
+{
+  "started_at": "2026-11-20T11:46:41.137924+00:00",
+  "config": {
+    "profile": "full",
+    "experiments": [
+      {
+        "name": "indexes",
+        "before": [
+          "noindex",
+          "pooled"
+        ],
+        "after": [
+          "flat",
+          "pooled"
+        ],
+        "weights": {
+          "list_posts": 1,
+          "list_comments": 1
+        },
+        "requests": 4000
+      },
+      {
+        "name": "partitions",
+        "before": [
+          "flat",
+          "pooled"
+        ],
+        "after": [
+          "hash8",
+          "pooled"
+        ],
+        "weights": {
+          "get_post": 1,
+          "list_posts": 1
+        },
+        "requests": 4000
+      },
+      {
+        "name": "pooling",
+        "before": [
+          "flat",
+          "null"
+        ],
+        "after": [
+          "flat",
+          "pooled"
+        ],
+        "weights": {
+          "get_post": 1
+        },
+        "requests": 2000
+      },
+      {
+        "name": "replica",
+        "before": [
+          "hash8",
+          "split_primary"
+        ],
+        "after": [
+          "hash8",
+          "split_replica"
+        ],
+        "weights": {
+          "get_post": 3,
+          "list_posts": 3,
+          "list_comments": 3,
+          "create_post": 1
+        },
+        "requests": 10000
+      },
+      {
+        "name": "overall",
+        "before": [
+          "flat",
+          "pooled"
+        ],
+        "after": [
+          "hash8",
+          "split_replica"
+        ],
+        "weights": {
+          "get_post": 3,
+          "list_posts": 3,
+          "list_comments": 3,
+          "create_post": 1
+        },
+        "requests": 10000
+      }
+    ],
+    "dataset_version": "sis3-v1",
+    "users_posts_comments": [
+      1000,
+      100000,
+      500000
+    ],
+    "concurrency": 20,
+    "warmup": 200,
+    "repeats": 3,
+    "http": "HTTP/2",
+    "http_timeout_s": 30,
+    "http_retries": 0,
+    "db_statement_timeout_ms": 3000,
+    "db_pool_timeout_s": 1,
+    "db_lock_timeout_ms": 1000,
+    "read_split": [
+      4,
+      16
+    ],
+    "single_pool_size": 20,
+    "trace_seed_base": 200000,
+    "api_workers": 1,
+    "client_and_api_share_event_loop": true
+  },
+  "postgresql": "PostgreSQL 15.7, compiled by Visual C++ build 1939, 64-bit",
+  "OS": "Windows-11-10.0.22631-SP0",
+  "CPU": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "cpu_cores": 10,
+  "logical_cpus": 16,
+  "ram_bytes": 16778178560,
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "packages": {
+    "asyncpg": "0.32.0",
+    "sqlalchemy": "2.1.6",
+    "fastapi": "0.162.0",
+    "hypercorn": "0.18.0",
+    "httpx": "0.28.1",
+    "h2": "4.4.1"
+  },
+  "trials_order": [
+    "indexes-1-before",
+    "indexes-1-after",
+    "indexes-2-after",
+    "indexes-2-before",
+    "indexes-3-before",
+    "indexes-3-after",
+    "partitions-1-before",
+    "partitions-1-after",
+    "partitions-2-after",
+    "partitions-2-before",
+    "partitions-3-before",
+    "partitions-3-after",
+    "pooling-1-before",
+    "pooling-1-after",
+    "pooling-2-after",
+    "pooling-2-before",
+    "pooling-3-before",
+    "pooling-3-after",
+    "replica-1-before",
+    "replica-1-after",
+    "replica-2-after",
+    "replica-2-before",
+    "replica-3-before",
+    "replica-3-after",
+    "overall-1-before",
+    "overall-1-after",
+    "overall-2-after",
+    "overall-2-before",
+    "overall-3-before",
+    "overall-3-after"
+  ],
+  "status": "completed",
+  "finished_at": "2026-11-20T12:16:17.777923+00:00",
+  "measured_requests": 180000,
+  "errors": 0
+}

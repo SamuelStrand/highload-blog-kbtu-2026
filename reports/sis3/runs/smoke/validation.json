@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "trials": 10,
+  "requests": 400,
+  "errors": 0,
+  "observation_sha256": {
+    "indexes-1-before": "cc7e37b1935f1b6f0a6aea511f75e187a5f70980c13357cf90fdfae111fb1612",
+    "indexes-1-after": "516a095d40d41bbcbbb1209f6439d69ca15dbc56c7bef27a73b69ae795acdbe9",
+    "partitions-1-before": "278832c31cc9f44c7217e24ae19771fa691620c3296943288f494cc54b9317c6",
+    "partitions-1-after": "cd7c661c1ce0e1e472e72b1cfbe754957a23be0cf80b399073b25753906f2452",
+    "pooling-1-before": "925df4371e83d8f7a5b7f74b6b69f4b06aa00ac6bc322f9706526dd8baedcc5f",
+    "pooling-1-after": "9650b45bcd26339216170f642ea2102f4c9e4abfe26a863e14bd7d19e544cae0",
+    "replica-1-before": "e988fece3229827e4726241ff76636577f6c582848bc28df4317906548425ac0",
+    "replica-1-after": "d5e3c36d9f20901ade290382ceb0e49b287c4ddacda7215e81e9453e987a8d2b",
+    "overall-1-before": "0dc192449c9094b82a1c387f5c920b50a6fc6bdd9a25cbcc6af19165ac1dfff7",
+    "overall-1-after": "414ef515a77606b51e27047c94b75de75d0e735cd0581488fed51d9e2ea359db"
+  }
+}

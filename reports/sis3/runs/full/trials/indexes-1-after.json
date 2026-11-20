@@ -1,0 +1,142 @@
+{
+  "trial": "indexes-1-after",
+  "experiment": "indexes",
+  "side": "after",
+  "repeat": 1,
+  "variant": "flat",
+  "pool_mode": "pooled",
+  "concurrency": 20,
+  "warmup": 200,
+  "warmup_errors": {},
+  "trace_sha256": "53dadb3666ba4cc244fc71003e95b9544810bf8303f272dc289fbe8b14142f9c",
+  "seed": 200001,
+  "observations": "observations/indexes-1-after.csv",
+  "pools": {
+    "primary": {
+      "role": "primary",
+      "port": 55433,
+      "opened": 0,
+      "checkouts": 4000,
+      "busy": 0,
+      "peak_busy": 10,
+      "sql_statements": 6000
+    }
+  },
+  "start_lsn": "0/1AF69E40",
+  "end": {
+    "primary_port": 55433,
+    "standby_port": 55434,
+    "replication": {
+      "state": "streaming",
+      "sync_state": "async",
+      "flush_lsn": "0/1AF69EA0",
+      "reported_lag_bytes": 0
+    },
+    "standby": {
+      "in_recovery": true,
+      "replay_lsn": "0/1AF69EA0",
+      "read_only": "on"
+    }
+  },
+  "lag_samples": [
+    {
+      "elapsed_s": 0.013,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 1.017,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 2.015,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 3.017,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 4.016,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 5.016,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 6.016,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 7.016,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 8.016,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 9.016,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 10.017,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 11.016,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 12.017,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 13.017,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 14.017,
+      "reported_lag_bytes": 0
+    },
+    {
+      "elapsed_s": 14.873,
+      "reported_lag_bytes": 0
+    }
+  ],
+  "metrics": [
+    {
+      "operation": "all",
+      "requests": 4000,
+      "successes": 4000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 14.872990100000607,
+      "success_rps": 268.9439025445083,
+      "p95_ms": 84.83481500000005,
+      "p99_ms": 105.38781600000002
+    },
+    {
+      "operation": "list_comments",
+      "requests": 2000,
+      "successes": 2000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 14.872990100000607,
+      "success_rps": 134.47195127225416,
+      "p95_ms": 84.17145,
+      "p99_ms": 105.30295299999999
+    },
+    {
+      "operation": "list_posts",
+      "requests": 2000,
+      "successes": 2000,
+      "errors": 0,
+      "error_rate": 0.0,
+      "duration_s": 14.872990100000607,
+      "success_rps": 134.47195127225416,
+      "p95_ms": 85.184,
+      "p99_ms": 105.430181
+    }
+  ]
+}
