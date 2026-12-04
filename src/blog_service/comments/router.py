@@ -10,6 +10,7 @@ from blog_service.comments.schemas import CommentCreate, CommentPage
 from blog_service.core.database import get_list_session, get_session
 from blog_service.core.schemas import Created
 from blog_service.idempotency.service import required_key
+from blog_service.sis4.cache import cached
 from blog_service.users.auth import current_user
 
 router = APIRouter(prefix="/v1/posts/{post_id}/comments", tags=["comments"])
@@ -22,7 +23,14 @@ async def list_comments(
     cursor: str | None = None,
     session: AsyncSession = Depends(get_list_session, scope="function"),
 ):
-    return await service.list_comments(session, post_id, limit, cursor)
+    return await cached(
+        session,
+        f"comments:{post_id}",
+        f"{limit}:{cursor!r}",
+        10,
+        CommentPage,
+        lambda: service.list_comments(session, post_id, limit, cursor),
+    )
 
 
 @router.post("", status_code=201, response_model=Created)

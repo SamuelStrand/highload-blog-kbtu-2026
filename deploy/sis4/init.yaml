@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata: {name: init-blog}
+spec:
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: init
+          image: blog-sis4:lab
+          imagePullPolicy: Never
+          envFrom: [{secretRef: {name: blog-env}}]
+          command: ["sh","-ec","alembic upgrade head && python -m blog_service.sis4.entry seed"]

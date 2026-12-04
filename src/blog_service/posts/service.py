@@ -10,6 +10,7 @@ from blog_service.core.pagination import decode_cursor, encode_cursor
 from blog_service.idempotency.service import execute_write
 from blog_service.posts.models import Post
 from blog_service.posts.schemas import PostCreate, PostPage, PostRead
+from blog_service.sis4.events import record_event
 
 
 async def require_post(session: AsyncSession, post_id: UUID) -> None:
@@ -53,6 +54,7 @@ async def create_post(session: AsyncSession, user_id: UUID, key: str, payload: P
     async def write() -> UUID:
         post = Post(id=uuid4(), author_id=user_id, **data)
         await persist_post(session, post)
+        await record_event(session, "PostCreated", user_id)
         return post.id
 
     return await execute_write(session, user_id, key, "create_post", "/v1/posts", data, write)

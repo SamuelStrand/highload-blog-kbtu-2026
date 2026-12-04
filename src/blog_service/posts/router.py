@@ -10,6 +10,7 @@ from blog_service.core.schemas import Created
 from blog_service.idempotency.service import required_key
 from blog_service.posts import service
 from blog_service.posts.schemas import PostCreate, PostPage, PostRead
+from blog_service.sis4.cache import cached
 from blog_service.users.auth import current_user
 
 router = APIRouter(prefix="/v1", tags=["posts"])
@@ -17,7 +18,9 @@ router = APIRouter(prefix="/v1", tags=["posts"])
 
 @router.get("/posts/{post_id}", response_model=PostRead)
 async def read_post(post_id: UUID, session: AsyncSession = Depends(get_session, scope="function")):
-    return await service.get_post(session, post_id)
+    return await cached(
+        session, f"post:{post_id}", None, 60, PostRead, lambda: service.get_post(session, post_id)
+    )
 
 
 @router.get("/authors/{author_id}/posts", response_model=PostPage)
@@ -27,7 +30,14 @@ async def author_posts(
     cursor: str | None = None,
     session: AsyncSession = Depends(get_list_session, scope="function"),
 ):
-    return await service.author_posts(session, author_id, limit, cursor)
+    return await cached(
+        session,
+        f"author:{author_id}",
+        f"{limit}:{cursor!r}",
+        20,
+        PostPage,
+        lambda: service.author_posts(session, author_id, limit, cursor),
+    )
 
 
 @router.post("/posts", status_code=201, response_model=Created)

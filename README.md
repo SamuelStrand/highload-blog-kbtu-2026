@@ -1,4 +1,36 @@
-# Blog Platform — SIS-2 and SIS-3
+# Blog Platform — SIS-2, SIS-3 and SIS-4
+
+## SIS-4 scale-out and resilience
+
+The SIS-4 profile serves the same five blog routes. PostgreSQL owns writes, Redis caches successful reads, and Kafka delivers cache invalidations. The [SIS-4 report](reports/sis4/SIS4_REPORT.md) documents four completed peak-load trials, a scale-out to four API pods, and the observed overload and recovery behaviour.
+
+```mermaid
+flowchart LR
+    Load[k6 Job] --> S[Kubernetes Service]
+    S --> API[API pods]
+    H[CPU HPA 1 to 4] --> API
+    API -->|Read cache| R[(Redis)]
+    API -->|Miss or transactional write| DB[(PostgreSQL and outbox)]
+    DB --> Relay[Outbox relay]
+    Relay --> K[(Kafka)]
+    K --> Worker[Consumer]
+    Worker -->|Invalidate list generation| R
+```
+
+Run the following from the checkout in Ubuntu WSL2 or Linux with Docker Engine, kind v0.27.0, kubectl v1.32.2, Python 3 and openssl. Allow disk space on the drive hosting the Linux virtual disk for the Kubernetes image, database and broker. The lab provisions a dedicated kind cluster and uses its own namespace, Secrets and volumes. API HTTP traffic stays inside the lab network. Run as a user with access to the Docker daemon.
+
+```bash
+bash deploy/sis4/lab.sh deploy
+bash deploy/sis4/lab.sh status
+mkdir -p .local/sis4-reproduction
+python3 deploy/sis4/verify.py .local/sis4-reproduction/recovery.json
+python3 deploy/sis4/bench.py smoke .local/sis4-reproduction/smoke
+python3 deploy/sis4/bench.py full .local/sis4-reproduction/full
+```
+
+From the Windows checkout, generate the latency and HPA figures and verify counts and percentiles against the compressed k6 CSVs with `uv run --frozen python deploy/sis4/analyze.py reports/sis4/full`.
+
+The benchmark requires a new output directory and resets the dedicated `sis4_blog` fixture between configurations. It writes k6 CSVs, per-run summaries and sampled pod, database, outbox and Kafka metrics. To remove the SIS-4 cluster including its volumes, run `bash deploy/sis4/lab.sh stop`.
 
 ## SIS-3 database tuning
 

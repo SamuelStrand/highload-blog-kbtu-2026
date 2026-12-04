@@ -1,0 +1,582 @@
+[
+ {
+  "seconds": 0.24,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 3197,
+    "reads": 17388,
+    "hits": 15697,
+    "misses": 744,
+    "source_reads": 786,
+    "redis_errors": 2,
+    "fallback": 42,
+    "fallback_rejected": 905,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       15m    152Mi   \nconsumer-ff7f8cb59-mhzxk   4m     86Mi    \nkafka-0                    14m    509Mi   \npostgres-0                 7m     84Mi    \nredis-cc6fb8674-msmrs      8m     11Mi    \nrelay-7dd76fb5d4-g9qvw     13m    83Mi    \nresults-reader             200m   4Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 0,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 2.79,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 3197,
+    "reads": 17388,
+    "hits": 15697,
+    "misses": 744,
+    "source_reads": 786,
+    "redis_errors": 2,
+    "fallback": 42,
+    "fallback_rejected": 905,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       15m    152Mi   \nconsumer-ff7f8cb59-mhzxk   4m     86Mi    \nkafka-0                    14m    509Mi   \npostgres-0                 7m     84Mi    \nredis-cc6fb8674-msmrs      8m     11Mi    \nrelay-7dd76fb5d4-g9qvw     13m    83Mi    \nresults-reader             200m   4Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 22,
+   "pending": 1,
+   "oldest_seconds": 0.017068,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 11.29,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 3628,
+    "reads": 18290,
+    "hits": 16373,
+    "misses": 970,
+    "source_reads": 1012,
+    "redis_errors": 2,
+    "fallback": 42,
+    "fallback_rejected": 905,
+    "db_checked_out": 1
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       167m   153Mi   \nconsumer-ff7f8cb59-mhzxk   3m     86Mi    \nkafka-0                    11m    509Mi   \npostgres-0                 29m    84Mi    \nredis-cc6fb8674-msmrs      7m     12Mi    \nrelay-7dd76fb5d4-g9qvw     12m    83Mi    \nresults-reader             200m   4Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 123,
+   "pending": 2,
+   "oldest_seconds": 0.110627,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 19.72,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 3746,
+    "reads": 19201,
+    "hits": 17272,
+    "misses": 982,
+    "source_reads": 1024,
+    "redis_errors": 2,
+    "fallback": 42,
+    "fallback_rejected": 905,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       167m   153Mi   \nconsumer-ff7f8cb59-mhzxk   3m     86Mi    \nkafka-0                    11m    509Mi   \npostgres-0                 29m    84Mi    \nredis-cc6fb8674-msmrs      7m     12Mi    \nrelay-7dd76fb5d4-g9qvw     12m    83Mi    \nresults-reader             200m   4Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 224,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 28.17,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 4077,
+    "reads": 20260,
+    "hits": 18202,
+    "misses": 1100,
+    "source_reads": 1142,
+    "redis_errors": 2,
+    "fallback": 42,
+    "fallback_rejected": 905,
+    "db_checked_out": 5
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       167m   153Mi   \nconsumer-ff7f8cb59-mhzxk   8m     86Mi    \nkafka-0                    15m    509Mi   \npostgres-0                 29m    84Mi    \nredis-cc6fb8674-msmrs      7m     12Mi    \nrelay-7dd76fb5d4-g9qvw     13m    83Mi    \nresults-reader             318m   4Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 333,
+   "pending": 1,
+   "oldest_seconds": 0.473784,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 37.15,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 4158,
+    "reads": 26655,
+    "hits": 20098,
+    "misses": 1311,
+    "source_reads": 1378,
+    "redis_errors": 39,
+    "fallback": 67,
+    "fallback_rejected": 5179,
+    "db_checked_out": 5
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       333m   153Mi   \nconsumer-ff7f8cb59-mhzxk   12m    86Mi    \nkafka-0                    18m    511Mi   \nload-hxrpv                 254m   225Mi   \npostgres-0                 24m    84Mi    \nredis-cc6fb8674-msmrs      17m    12Mi    \nrelay-7dd76fb5d4-g9qvw     22m    83Mi    \nresults-reader             194m   4Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 451,
+   "pending": 4,
+   "oldest_seconds": 0.084066,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 49.46,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 4407,
+    "reads": 33316,
+    "hits": 20443,
+    "misses": 1472,
+    "source_reads": 1585,
+    "redis_errors": 463,
+    "fallback": 113,
+    "fallback_rejected": 11288,
+    "db_checked_out": 5
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       333m   153Mi   \nconsumer-ff7f8cb59-mhzxk   12m    86Mi    \nkafka-0                    18m    511Mi   \nload-hxrpv                 254m   225Mi   \npostgres-0                 24m    84Mi    \nredis-cc6fb8674-msmrs      17m    12Mi    \nrelay-7dd76fb5d4-g9qvw     22m    83Mi    \nresults-reader             194m   4Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 474,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 62.27,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 4616,
+    "reads": 40532,
+    "hits": 20518,
+    "misses": 1588,
+    "source_reads": 1777,
+    "redis_errors": 1238,
+    "fallback": 189,
+    "fallback_rejected": 18237,
+    "db_checked_out": 5
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       733m   189Mi   \nconsumer-ff7f8cb59-mhzxk   7m     86Mi    \nkafka-0                    26m    520Mi   \nload-hxrpv                 254m   225Mi   \npostgres-0                 12m    84Mi    \nredis-cc6fb8674-msmrs      16m    15Mi    \nrelay-7dd76fb5d4-g9qvw     14m    83Mi    \nresults-reader             129m   4Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 614,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 71.07,
+  "pod_metrics": {},
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       985m   194Mi   \nconsumer-ff7f8cb59-mhzxk   8m     86Mi    \nkafka-0                    12m    524Mi   \nload-hxrpv                 716m   604Mi   \npostgres-0                 18m    84Mi    \nredis-cc6fb8674-msmrs      7m     15Mi    \nrelay-7dd76fb5d4-g9qvw     14m    83Mi    \nresults-reader             180m   50Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 751,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 79.76,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "reads": 1999,
+    "misses": 237,
+    "source_reads": 246,
+    "hits": 285,
+    "db_selects": 298,
+    "redis_errors": 50,
+    "fallback": 9,
+    "fallback_rejected": 1447,
+    "db_checked_out": 5
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       985m   194Mi   \nconsumer-ff7f8cb59-mhzxk   8m     86Mi    \nkafka-0                    12m    524Mi   \nload-hxrpv                 716m   604Mi   \npostgres-0                 18m    84Mi    \nredis-cc6fb8674-msmrs      7m     15Mi    \nrelay-7dd76fb5d4-g9qvw     14m    83Mi    \nresults-reader             180m   50Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 905,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 89.15,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "reads": 2893,
+    "misses": 479,
+    "source_reads": 488,
+    "hits": 958,
+    "db_selects": 858,
+    "redis_errors": 50,
+    "fallback": 9,
+    "fallback_rejected": 1447,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "consumer-ff7f8cb59-mhzxk   7m      86Mi    \nkafka-0                    16m     536Mi   \nload-hxrpv                 2230m   615Mi   \npostgres-0                 19m     83Mi    \nredis-cc6fb8674-msmrs      7m      13Mi    \nrelay-7dd76fb5d4-g9qvw     15m     83Mi    \nresults-reader             133m    4Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1023,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 98.68,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "reads": 4953,
+    "misses": 975,
+    "source_reads": 988,
+    "hits": 2455,
+    "db_selects": 1406,
+    "redis_errors": 51,
+    "fallback": 13,
+    "fallback_rejected": 1510,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "consumer-ff7f8cb59-mhzxk   15m     86Mi    \nkafka-0                    19m     537Mi   \nload-hxrpv                 7135m   620Mi   \npostgres-0                 42m     84Mi    \nredis-cc6fb8674-msmrs      12m     13Mi    \nrelay-7dd76fb5d4-g9qvw     25m     83Mi    \nresults-reader             285m    59Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1123,
+   "pending": 3,
+   "oldest_seconds": 0.25051,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 110.87,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "reads": 11098,
+    "misses": 1147,
+    "source_reads": 1200,
+    "hits": 3137,
+    "db_selects": 1526,
+    "redis_errors": 451,
+    "fallback": 53,
+    "fallback_rejected": 6761,
+    "db_checked_out": 5
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       438m    152Mi   \nconsumer-ff7f8cb59-mhzxk   12m     86Mi    \nkafka-0                    19m     537Mi   \nload-hxrpv                 3575m   627Mi   \npostgres-0                 29m     84Mi    \nredis-cc6fb8674-msmrs      14m     14Mi    \nrelay-7dd76fb5d4-g9qvw     20m     83Mi    \nresults-reader             178m    4Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1212,
+   "pending": 2,
+   "oldest_seconds": 1.463374,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 120.95,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "reads": 15707,
+    "misses": 1311,
+    "source_reads": 1401,
+    "hits": 3335,
+    "db_selects": 1571,
+    "redis_errors": 812,
+    "fallback": 90,
+    "fallback_rejected": 10880,
+    "db_checked_out": 5
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       438m    152Mi   \nconsumer-ff7f8cb59-mhzxk   12m     86Mi    \nkafka-0                    19m     537Mi   \nload-hxrpv                 3575m   627Mi   \npostgres-0                 29m     84Mi    \nredis-cc6fb8674-msmrs      14m     14Mi    \nrelay-7dd76fb5d4-g9qvw     20m     83Mi    \nresults-reader             178m    4Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1275,
+   "pending": 16,
+   "oldest_seconds": 0.135054,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 133.25,
+  "pod_metrics": {},
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       966m    193Mi   \nconsumer-ff7f8cb59-mhzxk   6m      86Mi    \nkafka-0                    17m     537Mi   \nload-hxrpv                 5009m   646Mi   \npostgres-0                 12m     84Mi    \nredis-cc6fb8674-msmrs      9m      15Mi    \nrelay-7dd76fb5d4-g9qvw     13m     83Mi    \nresults-reader             205m    4Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1361,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 142.16,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 3,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "consumer-ff7f8cb59-mhzxk   11m    86Mi    \nkafka-0                    17m    537Mi   \nload-hxrpv                 843m   655Mi   \npostgres-0                 19m    74Mi    \nredis-cc6fb8674-msmrs      10m    15Mi    \nrelay-7dd76fb5d4-g9qvw     13m    83Mi    \nresults-reader             205m   5Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1361,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 150.72,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 5,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "consumer-ff7f8cb59-mhzxk   11m    86Mi    \nkafka-0                    17m    537Mi   \nload-hxrpv                 843m   655Mi   \npostgres-0                 19m    74Mi    \nredis-cc6fb8674-msmrs      10m    15Mi    \nrelay-7dd76fb5d4-g9qvw     13m    83Mi    \nresults-reader             205m   5Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1362,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 159.35,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 21,
+    "reads": 14,
+    "misses": 8,
+    "source_reads": 8,
+    "hits": 6,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "consumer-ff7f8cb59-mhzxk   2m     86Mi    \nkafka-0                    11m    537Mi   \nload-hxrpv                 8m     655Mi   \npostgres-0                 6m     74Mi    \nredis-cc6fb8674-msmrs      5m     14Mi    \nrelay-7dd76fb5d4-g9qvw     15m    83Mi    \nresults-reader             199m   5Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1363,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 168.28,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 31,
+    "reads": 30,
+    "misses": 12,
+    "source_reads": 12,
+    "hits": 18,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "consumer-ff7f8cb59-mhzxk   2m     86Mi    \nkafka-0                    11m    537Mi   \nload-hxrpv                 8m     655Mi   \npostgres-0                 6m     74Mi    \nredis-cc6fb8674-msmrs      5m     14Mi    \nrelay-7dd76fb5d4-g9qvw     15m    83Mi    \nresults-reader             199m   5Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1365,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 176.9,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 42,
+    "reads": 46,
+    "misses": 17,
+    "source_reads": 17,
+    "hits": 29,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       16m    109Mi   \nconsumer-ff7f8cb59-mhzxk   3m     86Mi    \nkafka-0                    15m    537Mi   \nload-hxrpv                 9m     654Mi   \npostgres-0                 7m     75Mi    \nredis-cc6fb8674-msmrs      6m     11Mi    \nrelay-7dd76fb5d4-g9qvw     10m    83Mi    \nresults-reader             178m   5Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1367,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 186.06,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 55,
+    "reads": 63,
+    "misses": 23,
+    "source_reads": 23,
+    "hits": 40,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       11m    109Mi   \nconsumer-ff7f8cb59-mhzxk   3m     86Mi    \nkafka-0                    11m    538Mi   \nload-hxrpv                 48m    626Mi   \npostgres-0                 5m     75Mi    \nredis-cc6fb8674-msmrs      5m     11Mi    \nrelay-7dd76fb5d4-g9qvw     10m    83Mi    \nresults-reader             235m   5Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1369,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 194.76,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 68,
+    "reads": 78,
+    "misses": 29,
+    "source_reads": 29,
+    "hits": 49,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       11m    109Mi   \nconsumer-ff7f8cb59-mhzxk   3m     86Mi    \nkafka-0                    11m    538Mi   \nload-hxrpv                 48m    626Mi   \npostgres-0                 5m     75Mi    \nredis-cc6fb8674-msmrs      5m     11Mi    \nrelay-7dd76fb5d4-g9qvw     10m    83Mi    \nresults-reader             235m   5Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1370,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 203.26,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 78,
+    "reads": 93,
+    "misses": 33,
+    "source_reads": 33,
+    "hits": 60,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       11m    109Mi   \nconsumer-ff7f8cb59-mhzxk   3m     86Mi    \nkafka-0                    14m    537Mi   \nload-hxrpv                 9m     625Mi   \npostgres-0                 6m     75Mi    \nredis-cc6fb8674-msmrs      5m     11Mi    \nrelay-7dd76fb5d4-g9qvw     10m    83Mi    \nresults-reader             135m   5Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1372,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 211.84,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 89,
+    "reads": 109,
+    "misses": 38,
+    "source_reads": 38,
+    "hits": 71,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       11m    109Mi   \nconsumer-ff7f8cb59-mhzxk   3m     86Mi    \nkafka-0                    14m    537Mi   \nload-hxrpv                 9m     625Mi   \npostgres-0                 6m     75Mi    \nredis-cc6fb8674-msmrs      5m     11Mi    \nrelay-7dd76fb5d4-g9qvw     10m    83Mi    \nresults-reader             135m   5Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1374,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 220.44,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 102,
+    "reads": 124,
+    "misses": 44,
+    "source_reads": 44,
+    "hits": 80,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       14m    109Mi   \nconsumer-ff7f8cb59-mhzxk   3m     86Mi    \nkafka-0                    14m    537Mi   \nload-hxrpv                 10m    625Mi   \npostgres-0                 6m     75Mi    \nredis-cc6fb8674-msmrs      6m     11Mi    \nrelay-7dd76fb5d4-g9qvw     11m    83Mi    \nresults-reader             195m   5Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1375,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 228.99,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 114,
+    "reads": 140,
+    "misses": 50,
+    "source_reads": 50,
+    "hits": 90,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       14m    109Mi   \nconsumer-ff7f8cb59-mhzxk   3m     86Mi    \nkafka-0                    14m    537Mi   \nload-hxrpv                 10m    625Mi   \npostgres-0                 6m     75Mi    \nredis-cc6fb8674-msmrs      6m     11Mi    \nrelay-7dd76fb5d4-g9qvw     11m    83Mi    \nresults-reader             195m   5Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1377,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ },
+ {
+  "seconds": 237.66,
+  "pod_metrics": {
+   "api-688c4b8bd9-7b2w8": {
+    "db_selects": 119,
+    "reads": 147,
+    "misses": 51,
+    "source_reads": 51,
+    "hits": 96,
+    "db_checked_out": 0
+   }
+  },
+  "pod_cpu_memory": "api-688c4b8bd9-7b2w8       13m    109Mi   \nconsumer-ff7f8cb59-mhzxk   3m     86Mi    \nkafka-0                    12m    537Mi   \npostgres-0                 6m     75Mi    \nredis-cc6fb8674-msmrs      6m     11Mi    \nrelay-7dd76fb5d4-g9qvw     11m    83Mi    \nresults-reader             285m   59Mi",
+  "hpa": "",
+  "backlog": {
+   "total": 1378,
+   "pending": 0,
+   "oldest_seconds": 0.0,
+   "kafka_lag": 0
+  }
+ }
+]

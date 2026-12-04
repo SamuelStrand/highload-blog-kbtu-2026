@@ -1,0 +1,83 @@
+{
+  "kubernetes": {
+    "clientVersion": {
+      "major": "1",
+      "minor": "32",
+      "gitVersion": "v1.32.2",
+      "gitCommit": "67a30c0adcf52bd3f56ff0893ce19966be12991f",
+      "gitTreeState": "clean",
+      "buildDate": "2025-02-12T21:26:09Z",
+      "goVersion": "go1.23.6",
+      "compiler": "gc",
+      "platform": "linux/amd64"
+    },
+    "kustomizeVersion": "v5.5.0",
+    "serverVersion": {
+      "major": "1",
+      "minor": "32",
+      "gitVersion": "v1.32.2",
+      "gitCommit": "67a30c0adcf52bd3f56ff0893ce19966be12991f",
+      "gitTreeState": "clean",
+      "buildDate": "2025-02-12T21:19:47Z",
+      "goVersion": "go1.23.6",
+      "compiler": "gc",
+      "platform": "linux/amd64"
+    }
+  },
+  "nodes": [
+    [
+      "sis4-control-plane",
+      {
+        "cpu": "16",
+        "ephemeral-storage": "1055762868Ki",
+        "hugepages-1Gi": "0",
+        "hugepages-2Mi": "0",
+        "memory": "7940436Ki",
+        "pods": "110"
+      },
+      {
+        "architecture": "amd64",
+        "bootID": "bbba713d-f25f-44d9-81aa-f6e0176d91dc",
+        "containerRuntimeVersion": "containerd://2.0.3",
+        "kernelVersion": "5.15.167.4-microsoft-standard-WSL2",
+        "kubeProxyVersion": "v1.32.2",
+        "kubeletVersion": "v1.32.2",
+        "machineID": "bc699f2fa76a4d298b06017dd132f2b7",
+        "operatingSystem": "linux",
+        "osImage": "Debian GNU/Linux 12 (bookworm)",
+        "systemUUID": "bc699f2fa76a4d298b06017dd132f2b7"
+      }
+    ]
+  ],
+  "images": {
+    "api-688c4b8bd9-v59k4": [
+      "sha256:8e673b45417e375460300520e43fc47a99c188a910d045755af144dbf2ef8b8a"
+    ],
+    "api-688c4b8bd9-z6bnk": [
+      "sha256:8e673b45417e375460300520e43fc47a99c188a910d045755af144dbf2ef8b8a"
+    ],
+    "consumer-ff7f8cb59-mhzxk": [
+      "sha256:8e673b45417e375460300520e43fc47a99c188a910d045755af144dbf2ef8b8a"
+    ],
+    "init-blog-lcbgr": [
+      "sha256:8e673b45417e375460300520e43fc47a99c188a910d045755af144dbf2ef8b8a"
+    ],
+    "kafka-0": [
+      "docker.io/apache/kafka@sha256:4ceccc577f03f51f6af8dbfda55194d0d892f4fa7913ffbded567ce3895622ed"
+    ],
+    "postgres-0": [
+      "docker.io/library/postgres@sha256:8f6fbd24a12304d2adc332a2162ee9ff9d6044045a0b07f94d6e53e73125e11c"
+    ],
+    "redis-cc6fb8674-msmrs": [
+      "docker.io/library/redis@sha256:02419de7eddf55aa5bcf49efb74e88fa8d931b4d77c07eff8a6b2144472b6952"
+    ],
+    "relay-7dd76fb5d4-g9qvw": [
+      "sha256:8e673b45417e375460300520e43fc47a99c188a910d045755af144dbf2ef8b8a"
+    ],
+    "results-reader": [
+      "sha256:8e673b45417e375460300520e43fc47a99c188a910d045755af144dbf2ef8b8a"
+    ]
+  },
+  "k6": "grafana/k6:0.55.0",
+  "profile": "smoke"
+}

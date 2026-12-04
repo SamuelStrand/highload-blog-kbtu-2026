@@ -20,6 +20,7 @@ def create_app(
     *,
     engine: AsyncEngine | None = None,
     list_engine: AsyncEngine | None = None,
+    read_cache=None,
 ) -> FastAPI:
     settings = settings or Settings.load()
     engine = engine or create_engine(settings)
@@ -29,6 +30,8 @@ def create_app(
         try:
             yield
         finally:
+            if read_cache is not None:
+                await read_cache.redis.aclose()
             if list_engine is not None and list_engine is not engine:
                 await list_engine.dispose()
             await engine.dispose()
@@ -47,6 +50,17 @@ def create_app(
         session_factory(list_engine) if list_engine is not None else app.state.session_factory
     )
     register_error_handlers(app)
+    if read_cache is not None:
+        app.state.session_factory.configure(info={"read_cache": read_cache})
+        read_cache.instrument(engine)
+
+        @app.get("/live", include_in_schema=False)
+        async def live():
+            return {"status": "alive"}
+
+        @app.get("/metrics", include_in_schema=False)
+        async def metrics():
+            return dict(read_cache.metrics, db_checked_out=engine.pool.checkedout())
     app.include_router(posts_router)
     app.include_router(comments_router)
 

@@ -10,6 +10,7 @@ from blog_service.comments.schemas import CommentCreate, CommentPage, CommentRea
 from blog_service.core.pagination import decode_cursor, encode_cursor
 from blog_service.idempotency.service import execute_write
 from blog_service.posts.service import require_post
+from blog_service.sis4.events import record_event
 
 
 async def list_comments(
@@ -43,6 +44,7 @@ async def create_comment(
         comment = Comment(id=uuid4(), author_id=user_id, post_id=post_id, **data)
         session.add(comment)
         await session.flush()
+        await record_event(session, "CommentCreated", post_id)
         return comment.id
 
     return await execute_write(
